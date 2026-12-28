@@ -81,8 +81,8 @@ a{color:inherit}img{display:block;max-width:100%}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(216,181,106,0)}100%{box-shadow:0 0 0 0 rgba(216,181,106,0)}}
 .hero h1{font:600 clamp(44px,12vw,84px)/1.0 var(--head);letter-spacing:-.5px;margin:22px 0 22px;text-wrap:balance}
 .hero h1 em{font-style:italic;color:var(--gold-2);font-weight:500}
-.rotator{position:relative;display:inline-grid;vertical-align:bottom}
-.rot-word{grid-area:1/1;opacity:0;transform:translateY(60%);filter:blur(6px);transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s}
+.rotator{position:relative;display:inline-block;vertical-align:bottom;height:1.04em;white-space:nowrap;transition:width .5s var(--ease)}
+.rot-word{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transform:translateY(60%);filter:blur(6px);transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s}
 .rot-word.is-on{opacity:1;transform:none;filter:none}
 .rot-word.is-out{opacity:0;transform:translateY(-60%);filter:blur(6px)}
 .rotator::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.06em;border-radius:4px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.7}
@@ -205,6 +205,23 @@ a{color:inherit}img{display:block;max-width:100%}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .hero [data-reveal]{transform:translateY(24px)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js [data-reveal]{opacity:1;transform:none}.rot-word{opacity:0}.rot-word.is-on{opacity:1}}
+
+/* ---------- ajustes solo celular ---------- */
+@media (max-width:899px){
+  .hero{padding:calc(var(--header-h) + 8px) 0 56px}
+  .hero .pill{display:none}
+  .hero-copy{text-align:center}
+  .hero h1{font-size:clamp(46px,13.4vw,58px);margin:6px 0 18px}
+  .hero-sub{margin-left:auto;margin-right:auto}
+  .hero-meta{justify-content:center}
+  .hero-visual{margin-top:4px}
+  .about-lead{text-align:center;margin-left:auto;margin-right:auto}
+  .footer-top{justify-items:center;text-align:center}
+  .footer .logo{align-items:center}
+  .footer-links{display:none}
+  .footer-sub{max-width:none;margin:14px auto 0}
+  .footer-sub span{display:block}
+}
 </style>
 </head>
 <body>
@@ -325,7 +342,7 @@ a{color:inherit}img{display:block;max-width:100%}
     <div class="about-text" data-reveal style="--d:.1s">
       <p class="tag">Cómo trabajo</p>
       <h2 id="sobre-title" class="h2">Estrategia y cercanía, <em>publicación a publicación</em></h2>
-      <p class="lead">Soy Cristian y vivo en Córdoba, pero trabajo con negocios de todo el país y de América. Mi especialidad es Instagram para negocios.</p>
+      <p class="lead about-lead">Soy Cristian y vivo en Córdoba, pero trabajo con negocios de todo el país y de América. Mi especialidad es Instagram para negocios.</p>
       <ul class="about-list">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Planifico el contenido para que cada publicación tenga un propósito</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Escribo textos que conectan con tu audiencia</li>
@@ -353,7 +370,7 @@ a{color:inherit}img{display:block;max-width:100%}
     <div class="footer-top">
       <div>
         <a href="#top" class="logo"><b>Cristian</b><small>Community Manager</small></a>
-        <p class="footer-sub">Especialista en Instagram para negocios. Contenido · Gestión de redes · Meta Ads.</p>
+        <p class="footer-sub"><span>Especialista en Instagram para negocios.</span> <span>Contenido · Gestión de redes · Meta Ads.</span></p>
       </div>
       <div class="footer-links">
         <a data-wa="Hola Cristian, vi tu web y quiero pedir una propuesta para las redes de mi negocio." href="#"><svg class="icon" aria-hidden="true"><use href="#i-wa"></use></svg>WhatsApp</a>
@@ -399,11 +416,13 @@ document.documentElement.classList.add('js');
   if(reduce||!('IntersectionObserver' in window))items.forEach(show);
   else{var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});items.forEach(function(el){io.observe(el);});}
 
-  var words=document.querySelectorAll('.rot-word'),wi=0;
+  var words=document.querySelectorAll('.rot-word'),wi=0,rot=document.querySelector('.rotator');
+  function fit(){if(rot&&words[wi])rot.style.width=words[wi].scrollWidth+'px';}
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);
   if(!reduce&&words.length)setInterval(function(){
     var cur=words[wi];cur.classList.remove('is-on');cur.classList.add('is-out');
     setTimeout(function(){cur.classList.remove('is-out');},700);
-    wi=(wi+1)%words.length;words[wi].classList.add('is-on');
+    wi=(wi+1)%words.length;words[wi].classList.add('is-on');fit();
   },2600);
 
   var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
